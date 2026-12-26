@@ -1,22 +1,13 @@
-import { useEffect, useState } from 'react'
-import { checkConnection } from './lib/checkConnection'
+import { useSession } from './lib/useSession'
+import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
+import './App.css'
 
 function App() {
-  const [message, setMessage] = useState('בודק חיבור...')
+  const { session, isLoading } = useSession()
 
-  // Runs when the page loads
-  useEffect(() => {
-    checkConnection().then((isConnected) => {
-      setMessage(isConnected ? 'מחובר ל-Supabase' : 'החיבור נכשל')
-    })
-  }, [])
-
-  return (
-    <main dir="rtl">
-      <h1>StudioFlow</h1>
-      <p>{message}</p>
-    </main>
-  )
+  if (isLoading) return <main className="page">טוען...</main>
+  return session ? <HomePage /> : <LoginPage />
 }
 
 export default App
