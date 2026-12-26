@@ -1,8 +1,37 @@
 .page {
-  padding: 48px 20px;
+  padding: 32px 20px;
 }
 
-.login-form {
+.page input,
+.page textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--text);
+  border-radius: 6px;
+}
+
+.page button {
+  font: inherit;
+  padding: 8px 18px;
+  color: #fff;
+  background: #7527c4;
+  border: 1px solid #7527c4;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.page button.secondary {
+  color: var(--text-h);
+  background: transparent;
+  border-color: var(--text);
+}
+
+.page button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -11,27 +40,71 @@
   text-align: start;
 }
 
-.login-form input {
-  font: inherit;
-  padding: 10px 12px;
+.form input,
+.form textarea {
   margin-bottom: 8px;
-  border: 1px solid var(--text);
-  border-radius: 6px;
 }
 
-.page button {
-  font: inherit;
-  padding: 10px 20px;
-  color: #fff;
-  background: #7527c4;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+.form [aria-invalid='true'] {
+  border-color: light-dark(#b3261e, #ff9a92);
+  margin-bottom: 0;
 }
 
-.page button:disabled {
-  opacity: 0.6;
-  cursor: default;
+.field-error {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Pushes the buttons to the far side */
+.toolbar h1,
+.toolbar h2 {
+  margin: 0;
+  margin-inline-end: auto;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.clients {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+  text-align: start;
+}
+
+.clients ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clients li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.clients strong {
+  color: var(--text-h);
+}
+
+.notes {
+  white-space: pre-line;
 }
 
 .error {

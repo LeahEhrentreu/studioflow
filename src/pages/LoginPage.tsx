@@ -29,7 +29,7 @@ export function LoginPage() {
   return (
     <main className="page">
       <h1>StudioFlow</h1>
-      <form className="login-form" onSubmit={handleSubmit}>
+      <form className="form" onSubmit={handleSubmit}>
         <label htmlFor="email">אימייל</label>
         <input
           id="email"
